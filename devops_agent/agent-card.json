@@ -1,0 +1,19 @@
+{
+  "name": "devops_agent",
+  "description": "A devops_agent agent",
+  "url": "localhost:8080",
+  "version": "0.0.1",
+  "capabilities": {
+    "streaming": true
+  },
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"],
+  "skills": [
+    {
+      "id": "devops_agent",
+      "name": "devops_agent",
+      "description": "A devops_agent agent",
+      "tags": ["devops_agent"]
+    }
+  ]
+}

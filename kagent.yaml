@@ -1,0 +1,7 @@
+agentName: devops-agent
+language: python
+framework: adk
+modelProvider: anthropic
+modelName: au.anthropic.claude-sonnet-4-6
+description: ""
+updatedAt: 2026-04-25T11:39:45.833421+12:00

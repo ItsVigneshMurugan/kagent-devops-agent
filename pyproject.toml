@@ -1,0 +1,10 @@
+[project]
+name = "devops_agent"
+version = "0.1"
+description = "devops_agent agent"
+readme = "README.md"
+dependencies = [
+  "google-adk[extensions]==1.25.1",
+]
+
+requires-python = ">=3.13"
