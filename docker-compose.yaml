@@ -9,6 +9,7 @@ services:
       context: .
       dockerfile: Dockerfile
     command: ["devops_agent", "--local"]
+    # command: ["sh", "-c", "pip install watchdog -q && watchmedo auto-restart --patterns='*.py' --recursive -- devops_agent --local"]
     ports:
       - "8080:8080"
     environment:
@@ -21,3 +22,32 @@ services:
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
       - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
       - AWS_DEFAULT_REGION=${AWS_DEFAULT_REGION:-ap-southeast-2}
+      - GITLAB_MCP_URL=${GITLAB_MCP_URL:-http://gitlab-mcp.kagent:3002/mcp}
+      - KAGENT_TOOLS_URL=${KAGENT_TOOLS_URL:-http://kagent-tools.kagent:8084/mcp}
+      - OLLAMA_API_BASE=${OLLAMA_API_BASE:-}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-}
+    volumes:
+      - ./devops_agent:/app/devops_agent
+
+  webhook:
+    image: localhost:5001/devops_agent:latest
+    entrypoint: ["/.kagent/.venv/bin/uvicorn"]
+    command: ["devops_agent.webhook:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    environment:
+      - AGENT_URL=http://devops_agent:8080
+    volumes:
+      - ./devops_agent:/app/devops_agent
+    depends_on:
+      - devops_agent
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    command: ["http", "webhook:8001", "--log=stdout", "--domain=${NGROK_DOMAIN}"]
+    ports:
+      - "4040:4040"
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
+    depends_on:
+      - webhook

@@ -13,8 +13,8 @@ COPY .python-version .python-version
 
 RUN uv sync
 
-# Install litellm into the kagent base venv so LiteLlm provider works
-RUN uv pip install --python /.kagent/.venv/bin/python --no-deps litellm
+# Install google-adk[extensions] into the kagent base venv so LiteLlm provider works
+RUN uv pip install --python /.kagent/.venv/bin/python "google-adk[extensions]==1.25.1"
 
 COPY devops_agent/ devops_agent/
 COPY README.md README.md
